@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Industrial Emissions Calculator</title>
+<style>
+body {
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+.container {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 600px;
+  margin: auto;
+}
+input {
+  padding: 10px;
+  margin: 8px;
+  width: 80%;
+  border-radius: 8px;
+  border: none;
+}
+button {
+  padding: 12px;
+  background: #22c55e;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.result {
+  margin-top: 20px;
+  background: #334155;
+  padding: 15px;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>🌍 Factory Emissions Calculator</h1>
+
+<p>Estimate toxic gas emissions and get reduction solutions</p>
+
+<input id="fuel" type="number" placeholder="Fuel consumption (tons/day)">
+<input id="efficiency" type="number" placeholder="Energy efficiency (%)">
+
+<br>
+<button onclick="calculate()">Calculate Emissions</button>
+
+<div class="result" id="result"></div>
+</div>
+
+<script>
+function calculate() {
+  let fuel = parseFloat(document.getElementById("fuel").value);
+  let eff = parseFloat(document.getElementById("efficiency").value);
+
+  if (!fuel || !eff) {
+    document.getElementById("result").innerHTML = "Please enter valid values.";
+    return;
+  }
+
+  // simplified emission model
+  let co2 = fuel * 2.5 * (1 - eff/100);
+  let nox = fuel * 0.08;
+  let so2 = fuel * 0.05;
+
+  let risk = "LOW";
+  if (co2 > 50) risk = "HIGH";
+  else if (co2 > 20) risk = "MEDIUM";
+
+  let solution = "";
+
+  if (risk === "HIGH") {
+    solution = `
+    🔴 High pollution detected<br>
+    ✔ Install carbon capture system (CCS)<br>
+    ✔ Switch to natural gas or hydrogen<br>
+    ✔ Upgrade to high-efficiency burners<br>
+    ✔ Add industrial scrubbers for SO₂
+    `;
+  } else if (risk === "MEDIUM") {
+    solution = `
+    🟠 Moderate emissions<br>
+    ✔ Improve energy efficiency<br>
+    ✔ Use cleaner fuel mix<br>
+    ✔ Add partial filtration systems
+    `;
+  } else {
+    solution = `
+    🟢 Low emissions<br>
+    ✔ Maintain current system<br>
+    ✔ Monitor emissions monthly
+    `;
+  }
+
+  document.getElementById("result").innerHTML = `
+    <h3>Results</h3>
+    CO₂: ${co2.toFixed(2)} tons/day<br>
+    NOx: ${nox.toFixed(2)} tons/day<br>
+    SO₂: ${so2.toFixed(2)} tons/day<br><br>
+    Risk Level: <b>${risk}</b><br><br>
+    <h3>Optimization Plan</h3>
+    ${solution}
+  `;
+}
+</script>
+<footer>
+  FIRAS SOUISSI © 2026 - Made for students in Tunisia
+  <br/>
+  🔗 <a href="https://github.com/firassouissi-afk" target="_blank" style="color:#38bdf8; text-decoration:none;">GitHub</a>
+  |
+  💼 <a href="https://www.linkedin.com/in/firas-souissi-9b9075391/" target="_blank" style="color:#38bdf8; text-decoration:none;">LinkedIn</a>
+</footer>
+</body>
+</html>
